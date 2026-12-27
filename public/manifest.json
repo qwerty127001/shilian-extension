@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "拾链 · 网页资源采集与网盘直链",
+  "short_name": "拾链",
+  "version": "1.0.0",
+  "description": "采集当前页面加载与隐藏的图片、音视频、脚本、样式、字体和文件；识别网盘分享链接并调用开源 netdisk-fast-download 服务转为直链。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "webRequest",
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "拾链 · 采集当前页面的全部资源",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "app.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'self'; base-uri 'self'; img-src 'self' data: blob: https: http:; media-src 'self' blob: https: http:; connect-src 'self' https: http: ws: wss:; style-src 'self' 'unsafe-inline'; font-src 'self' data:;"
+  }
+}

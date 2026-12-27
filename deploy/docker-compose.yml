@@ -1,0 +1,27 @@
+# 拾链 · 自建网盘直链解析服务（可选）
+# 上游开源项目：qaiu/netdisk-fast-download (MIT)
+#   https://github.com/qaiu/netdisk-fast-download
+#
+# 启动：docker compose up -d
+# 验证：curl http://127.0.0.1:6401/v2/statisticsInfo
+# 然后在「拾链 → 设置 → 解析服务」选择「自定义」，填写 http://127.0.0.1:6401
+#
+# 该文件只监听本机回环地址，不直接暴露到局域网/公网。
+# 需要 123 云盘、UC、大文件等登录态时，请先按 deploy/README.md 导出 resources 目录，
+# 修改 app-dev.yml 的 auths 配置，再启用下面注释掉的 resources 挂载。
+
+services:
+  nfd:
+    image: ghcr.io/qaiu/netdisk-fast-download:latest
+    container_name: shilian-nfd
+    ports:
+      - "127.0.0.1:6401:6401"
+    environment:
+      - TZ=Asia/Shanghai
+      - NFD_PLAYGROUND_ENABLED=false
+    restart: unless-stopped
+    # 可选：导出资源目录并填写认证信息后再取消注释
+    # volumes:
+    #   - ./resources:/app/resources
+    #   - ./db:/app/db
+    #   - ./logs:/app/logs
